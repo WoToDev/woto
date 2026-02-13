@@ -1,21 +1,29 @@
 ---
-import Layout from '~/layouts/Layout.astro';
-import { getHomePermalink } from '~/utils/permalinks';
+import Layout from '~/layouts/PageLayout.astro';
 
-const title = `T&C`;
+const metadata = {
+  title: 'Terms & Conditions',
+  description: 'Terms and conditions for Ascend by WoTo VOF.',
+};
 ---
 
-<Layout metadata={{ title }}>
-  <section class="flex items-center h-full p-16">
-    <div class="container flex flex-col items-center justify-center px-5 mx-auto my-8">
-      <div class="max-w-md text-center">
-        <h2 class="mb-8 font-bold text-9xl">
-          <span class="sr-only">Terms and Conditions</span>
-          <span class="text-primary">T&C</span>
-        </h2>
-        <p class="text-3xl font-semibold md:text-3xl">You can download our terms and conditions <a href="src/assets/files/Algemene voorwaarden WoTo.docx.pdf" download>here.</a></p></br>
-        <a rel="noopener noreferrer" href="src/assets/files/Algemene voorwaarden WoTo.docx.pdf" download class="btn ml-4">Terms and Conditions</a>
-
+<Layout metadata={metadata}>
+  <section class="py-16 lg:py-20">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+      <div class="text-center">
+        <h1 class="text-4xl md:text-5xl font-bold leading-tighter tracking-tighter mb-4 font-heading">
+          Terms & Conditions
+        </h1>
+        <p class="text-xl text-muted dark:text-slate-400 mb-8">
+          Our terms and conditions are available in Dutch as required by Netherlands law.
+        </p>
+        <a
+          href="/Algemene voorwaarden WoTo.docx.pdf"
+          download
+          class="btn btn-primary"
+        >
+          Download Terms & Conditions (PDF)
+        </a>
       </div>
     </div>
   </section>
