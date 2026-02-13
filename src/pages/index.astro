@@ -1,43 +1,169 @@
 ---
-import Layout from '~/layouts/LandingLayout.astro';
+import Layout from '~/layouts/PageLayout.astro';
 
-import Hero2 from '~/components/widgets/Hero2.astro';
+import Hero from '~/components/widgets/Hero.astro';
+import Brands from '~/components/widgets/Brands.astro';
+import Features from '~/components/widgets/Features.astro';
+import Steps from '~/components/widgets/Steps.astro';
+import Testimonials from '~/components/widgets/Testimonials.astro';
+import Stats from '~/components/widgets/Stats.astro';
+import BlogLatestPosts from '~/components/widgets/BlogLatestPosts.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
 
 const metadata = {
-  title: 'WoTo',
+  title: 'Ascend — The Powerlifting Platform',
   ignoreTitleTemplate: true,
 };
 ---
 
 <Layout metadata={metadata}>
-  <!-- Hero2 Widget ******************* -->
+  <!-- Hero ******************* -->
 
-  <Hero2
-    tagline="Coming soon..."
-    title="A powerlift coaching experience, never seen before."
-    subtitle="WoTo is working on the next platform for powerlifting coaches to use, soon to be released as SaaS."
+  <Hero
+    tagline="The Powerlifting Platform"
     actions={[
-      { variant: 'primary', text: 'Call to Action', href: '#', icon: 'tabler:square-rounded-arrow-right' },
-      { text: 'Learn more', href: '#' },
+      { variant: 'primary', text: 'Start Free', href: 'https://ascend.powerlifter.app', target: '_blank', icon: 'tabler:rocket' },
+      { text: 'See Features', href: '/features' },
     ]}
-    image={{
-      src: 'https://primary.jwwb.nl/public/k/k/v/temp-oaojkssbisylxvnmiyjx/a4s0de/image-4.png?enable-io=true&enable=upscale&fit=bounds&width=1200',
-      alt: 'Store with a Coming Soon sign. Pre-launch Landing Page',
-    }}
+  >
+    <Fragment slot="title">
+      Ready to <span class="text-accent dark:text-white highlight">Ascend</span>?
+    </Fragment>
+    <Fragment slot="subtitle">
+      Excel in coaching, not in spreadsheets. The all-in-one platform for powerlifting coaches and athletes to build programs, track progress, and prepare for meets.
+    </Fragment>
+  </Hero>
+
+  <!-- Social Proof ******************* -->
+
+  <Brands
+    title="Trusted by powerlifting coaches"
+    icons={['tabler:barbell', 'tabler:trophy', 'tabler:users-group', 'tabler:chart-line', 'tabler:calendar-event']}
   />
 
-  <CallToAction
-    title="Coming soon"
-    subtitle="We are working on the content of these demo pages. You will see them very soon. Stay tuned Stay tuned!"
-    actions={[
+  <!-- Features ******************* -->
+
+  <Features
+    id="features"
+    tagline="Features"
+    title="Everything you need to coach and compete"
+    subtitle="From programming to meet day — Ascend covers every aspect of powerlifting training."
+    columns={3}
+    items={[
       {
-        variant: 'primary',
-        text: 'Download Template',
-        href: 'https://github.com/onwidget/astrowind',
-        icon: 'tabler:download',
+        title: 'Training Programs',
+        description: 'Follow structured programs from your coach with sets, reps, RPE, and percentages all laid out.',
+        icon: 'tabler:clipboard-list',
+      },
+      {
+        title: 'Program Builder',
+        description: 'Design periodized programs with drag-and-drop simplicity. Save templates and assign to athletes.',
+        icon: 'tabler:puzzle',
+      },
+      {
+        title: 'Analytics & Progress',
+        description: 'Track estimated 1RMs, volume, and trends over time with beautiful charts and insights.',
+        icon: 'tabler:chart-dots-3',
+      },
+      {
+        title: 'Meet Planning',
+        description: 'Plan your attempt selections, warm-up timing, and track meet results all in one place.',
+        icon: 'tabler:trophy',
+      },
+      {
+        title: 'Leaderboards',
+        description: 'Compare lifts with training partners using Wilks, DOTS, and IPF GL formulas.',
+        icon: 'tabler:list-numbers',
+      },
+      {
+        title: 'Multi-Athlete Management',
+        description: 'Manage your entire roster from one dashboard. Monitor compliance and progress at a glance.',
+        icon: 'tabler:users-group',
       },
     ]}
   />
-</Layout>
 
+  <!-- How It Works ******************* -->
+
+  <Steps
+    tagline="How it works"
+    title="Get started in minutes"
+    items={[
+      {
+        title: 'Sign up for free',
+        description: 'Create your account and set up your profile in under a minute.',
+        icon: 'tabler:user-plus',
+      },
+      {
+        title: 'Connect with your coach',
+        description: 'Join your coach\'s team or invite athletes to yours.',
+        icon: 'tabler:link',
+      },
+      {
+        title: 'Follow your program',
+        description: 'Log your training with RPE, sets, reps, and video feedback.',
+        icon: 'tabler:barbell',
+      },
+      {
+        title: 'Track your progress',
+        description: 'Watch your numbers climb with detailed analytics and meet-day tools.',
+        icon: 'tabler:trending-up',
+      },
+    ]}
+    isReversed={false}
+  />
+
+  <!-- Testimonials ******************* -->
+
+  <Testimonials
+    title="What coaches and athletes say"
+    subtitle="Real feedback from the powerlifting community"
+    testimonials={[
+      {
+        testimonial: 'Ascend completely changed how I manage my athletes. I went from juggling spreadsheets to having everything in one place. My athletes love it.',
+        name: 'Rijker Cox',
+        job: 'Powerlifting Coach',
+      },
+      {
+        testimonial: 'The program builder is incredible. I can plan an entire training block in minutes and my athletes get a seamless experience on their end.',
+        name: 'Guillaume Aries',
+        job: 'Strength Coach',
+      },
+      {
+        testimonial: 'As an athlete, the meet planning feature is a game-changer. I can plan my attempts, track warm-ups, and review my results all in one app.',
+        name: 'Jesse van Mourik',
+        job: 'Competitive Powerlifter',
+      },
+    ]}
+  />
+
+  <!-- Stats ******************* -->
+
+  <Stats
+    title="Growing with the community"
+    stats={[
+      { title: 'Coaches', amount: '50+' },
+      { title: 'Athletes', amount: '500+' },
+      { title: 'Programs Created', amount: '1.2K+' },
+      { title: 'Training Sessions', amount: '25K+' },
+    ]}
+  />
+
+  <!-- Blog ******************* -->
+
+  <BlogLatestPosts
+    title="From the Ascend Blog"
+    information="Tips, guides, and insights for powerlifting coaches and athletes."
+    count={3}
+  />
+
+  <!-- CTA ******************* -->
+
+  <CallToAction
+    title="Ready to transform your coaching?"
+    subtitle="Join hundreds of coaches and athletes already using Ascend to train smarter."
+    actions={[
+      { variant: 'primary', text: 'Start Free', href: 'https://ascend.powerlifter.app', target: '_blank' },
+    ]}
+  />
+</Layout>
