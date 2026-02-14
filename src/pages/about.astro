@@ -7,6 +7,11 @@ import Steps2 from '~/components/widgets/Steps2.astro';
 import Testimonials from '~/components/widgets/Testimonials.astro';
 import Layout from '~/layouts/PageLayout.astro';
 
+import jesseImg from '~/assets/images/jesse.png';
+import coenImg from '~/assets/images/coen.png';
+import guiImg from '~/assets/images/gui.jpg';
+import rijkerImg from '~/assets/images/rijker.jpg';
+
 const metadata = {
   title: 'About — Ascend',
   description: 'Learn about WoTo VOF and the story behind Ascend — the powerlifting platform built by lifters, for lifters.',
@@ -18,10 +23,6 @@ const metadata = {
 
   <Hero
     tagline="About Ascend"
-    image={{
-      src: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80',
-      alt: 'Powerlifting gym',
-    }}
   >
     <Fragment slot="title">
       Built by lifters, <br />
@@ -52,10 +53,6 @@ const metadata = {
     tagline="Our Story"
     title="Why we built Ascend"
     content="<p>Ascend was born out of frustration. As powerlifting coaches, we spent more time managing spreadsheets than actually coaching. Athletes were confused by complex Excel programs, meet-day plans lived in scattered notes, and progress tracking was a nightmare.</p><p class='mt-4'>We knew there had to be a better way. So we built Ascend — a platform designed specifically for the powerlifting community. Not a generic fitness app with powerlifting bolted on, but a purpose-built tool that understands the sport from the ground up.</p><p class='mt-4'>Based in the Netherlands and built by WoTo VOF, Ascend is made with love for the sport and the community that makes it special.</p>"
-    image={{
-      src: 'https://images.unsplash.com/photo-1517963879433-6ad2b056d712?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80',
-      alt: 'Powerlifting community',
-    }}
   />
 
   <!-- Steps2 Widget — Our Values **** -->
@@ -94,19 +91,33 @@ const metadata = {
         testimonial:
           'Ascend completely changed how I manage my athletes. I went from juggling spreadsheets to having everything in one place. My athletes love it.',
         name: 'Rijker Cox',
-        job: 'Powerlifting Coach',
+        job: 'Coach & Gym Owner',
+        image: { src: rijkerImg, alt: 'Rijker Cox' },
+        url: 'https://www.instagram.com/rijker_cox/',
       },
       {
         testimonial:
           'The program builder is incredible. I can plan an entire training block in minutes and my athletes get a seamless experience on their end.',
         name: 'Guillaume Aries',
         job: 'Strength Coach',
+        image: { src: guiImg, alt: 'Guillaume Aries' },
+        url: 'https://www.instagram.com/guillaume.aries/',
       },
       {
         testimonial:
           'As an athlete, the meet planning feature is a game-changer. I can plan my attempts, track warm-ups, and review my results all in one app.',
+        name: 'Coen de Heer',
+        job: 'Coach & Gym Owner',
+        image: { src: coenImg, alt: 'Coen de Heer' },
+        url: 'https://www.instagram.com/coen.heer/',
+      },
+      {
+        testimonial:
+          'The analytics and meet planning features are next level. I can see exactly how my training is progressing and go into competition day fully prepared.',
         name: 'Jesse van Mourik',
         job: 'Competitive Powerlifter',
+        image: { src: jesseImg, alt: 'Jesse van Mourik' },
+        url: 'https://www.instagram.com/jessevanmourik/',
       },
     ]}
   />

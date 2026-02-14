@@ -10,6 +10,11 @@ import Stats from '~/components/widgets/Stats.astro';
 import BlogLatestPosts from '~/components/widgets/BlogLatestPosts.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
 
+import jesseImg from '~/assets/images/jesse.png';
+import coenImg from '~/assets/images/coen.png';
+import guiImg from '~/assets/images/gui.jpg';
+import rijkerImg from '~/assets/images/rijker.jpg';
+
 const metadata = {
   title: 'Ascend by WoTo — All-in-One Powerlifting Coaching Platform',
   description: 'Excel in coaching, not in spreadsheets. Ascend is the all-in-one platform for powerlifting coaches and athletes to build programs, track progress, and prepare for meets.',
@@ -123,17 +128,30 @@ const metadata = {
       {
         testimonial: 'Ascend completely changed how I manage my athletes. I went from juggling spreadsheets to having everything in one place. My athletes love it.',
         name: 'Rijker Cox',
-        job: 'Powerlifting Coach',
+        job: 'Coach & Gym Owner',
+        image: { src: rijkerImg, alt: 'Rijker Cox' },
+        url: 'https://www.instagram.com/rijker_cox/',
       },
       {
         testimonial: 'The program builder is incredible. I can plan an entire training block in minutes and my athletes get a seamless experience on their end.',
         name: 'Guillaume Aries',
         job: 'Strength Coach',
+        image: { src: guiImg, alt: 'Guillaume Aries' },
+        url: 'https://www.instagram.com/guillaume.aries/',
       },
       {
         testimonial: 'As an athlete, the meet planning feature is a game-changer. I can plan my attempts, track warm-ups, and review my results all in one app.',
+        name: 'Coen de Heer',
+        job: 'Coach & Gym Owner',
+        image: { src: coenImg, alt: 'Coen de Heer' },
+        url: 'https://www.instagram.com/coen.heer/',
+      },
+      {
+        testimonial: 'The analytics and meet planning features are next level. I can see exactly how my training is progressing and go into competition day fully prepared.',
         name: 'Jesse van Mourik',
         job: 'Competitive Powerlifter',
+        image: { src: jesseImg, alt: 'Jesse van Mourik' },
+        url: 'https://www.instagram.com/jessevanmourik/',
       },
     ]}
   />

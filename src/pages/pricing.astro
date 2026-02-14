@@ -27,10 +27,10 @@ const metadata = {
     subtitle="Whether you train alone or coach a team"
     prices={[
       {
-        title: 'free',
-        subtitle: 'For individual athletes',
+        title: 'athlete',
+        subtitle: 'For individual lifters',
         price: 0,
-        period: 'forever',
+        period: 'free forever',
         items: [
           { description: 'Personal training log' },
           { description: 'Meet tracking & planning' },
@@ -45,12 +45,12 @@ const metadata = {
         },
       },
       {
-        title: 'pro',
+        title: 'coach',
         subtitle: 'For coaches and teams',
         price: 5,
         period: 'per athlete / month (excl. VAT)',
         items: [
-          { description: 'Everything in Free' },
+          { description: 'Everything in Athlete' },
           { description: 'Multi-athlete management' },
           { description: 'Program builder' },
           { description: 'Program templates' },
@@ -65,12 +65,13 @@ const metadata = {
         ribbonTitle: 'popular',
       },
       {
-        title: 'enterprise',
+        title: 'gym',
         subtitle: 'For gyms and organizations',
-        price: 'Custom',
-        period: 'contact us',
+        price: 200,
+        period: 'per month (excl. VAT)',
         items: [
-          { description: 'Everything in Pro' },
+          { description: 'Everything in Coach' },
+          { description: 'Unlimited athletes' },
           { description: 'Custom domain & branding' },
           { description: 'Sub-coach management' },
           { description: 'Dedicated support' },
@@ -97,9 +98,9 @@ const metadata = {
           'Yes! Individual athletes can use Ascend for free forever. You get a full training log, meet planning, analytics, and leaderboards at no cost.',
       },
       {
-        title: 'How does the Pro plan pricing work?',
+        title: 'How does the Coach plan pricing work?',
         description:
-          'The Pro plan is \u20AC5 per athlete per month (excluding VAT). You only pay for active athletes on your roster. If an athlete is removed, billing adjusts automatically.',
+          'The Coach plan is €5 per athlete per month (excluding VAT). You only pay for active athletes on your roster. If an athlete is removed, billing adjusts automatically.',
       },
       {
         title: 'Can I switch between plans?',
@@ -112,9 +113,9 @@ const metadata = {
           'We accept all major credit cards and iDEAL (for Dutch customers) through our secure payment processor.',
       },
       {
-        title: 'Is there a free trial for the Pro plan?',
+        title: 'Is there a free trial for the Coach plan?',
         description:
-          'We offer a 14-day free trial on the Pro plan so you can experience the full coaching toolkit before committing.',
+          'We offer a 14-day free trial on the Coach plan so you can experience the full coaching toolkit before committing.',
       },
       {
         title: 'Do prices include VAT?',

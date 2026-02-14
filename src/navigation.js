@@ -56,6 +56,7 @@ export const footerData = {
     { text: 'Privacy', href: getPermalink('/privacy') },
   ],
   socialLinks: [
+    { ariaLabel: 'Instagram', icon: 'tabler:brand-instagram', href: 'https://www.instagram.com/ascendpowerlifter/' },
     { ariaLabel: 'Github', icon: 'tabler:brand-github', href: 'https://github.com/WoToDev/woto' },
   ],
   footNote: `

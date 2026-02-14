@@ -154,6 +154,7 @@ export interface Testimonial {
   name?: string;
   job?: string;
   image?: string | unknown;
+  url?: string;
 }
 
 export interface Input {

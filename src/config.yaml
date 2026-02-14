@@ -18,7 +18,7 @@ metadata:
   openGraph:
     site_name: WoTo
     images:
-      - url: '~/assets/images/default.png'
+      - url: '~/assets/images/ascend.png'
         width: 1200
         height: 628
     type: website
