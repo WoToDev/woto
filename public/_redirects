@@ -1,0 +1,20 @@
+# Old Ascend pages from the previous woto.dev site
+/features                                    https://powerlifter.app 301
+/pricing                                     https://powerlifter.app 301
+/about                                       / 301
+/contact                                     /#contact 301
+
+# Old blog (posts lived at /<slug>), listings, feed, categories and tags
+/introducing-ascend                          https://powerlifter.app 301
+/plan-your-next-powerlifting-meet            https://powerlifter.app 301
+/understanding-rpe-training                  https://powerlifter.app 301
+/why-spreadsheets-holding-coaching-back      https://powerlifter.app 301
+/blog                                        https://powerlifter.app 301
+/blog/*                                      https://powerlifter.app 301
+/rss.xml                                     https://powerlifter.app 301
+/category/*                                  https://powerlifter.app 301
+/tag/*                                       https://powerlifter.app 301
+
+# Old content-management panel
+/decapcms                                    / 301
+/decapcms/*                                  / 301

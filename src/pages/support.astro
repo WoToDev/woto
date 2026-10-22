@@ -1,0 +1,61 @@
+---
+import Prose from '../layouts/Prose.astro';
+import { products } from '../data/products';
+
+const helpFor: Record<string, string> = {
+  notpaper: 'hello@notpaper.app',
+};
+---
+
+<Prose title="Support" description="Where to get help with WoTo products: powerlifter.app, NotPaper, Legate, Quant Practice Pro and clipspace.">
+  <h1>Support</h1>
+  <p>
+    Questions, problems or feedback: email <a href="mailto:info@woto.dev">info@woto.dev</a> and you will hear back from
+    the people who build the software.
+  </p>
+  <h2>Help with a product</h2>
+  <dl class="support-list">
+    {
+      products.map((p) => {
+        const mail = helpFor[p.id] ?? 'info@woto.dev';
+        return (
+          <div>
+            <dt>{p.name}</dt>
+            <dd>
+              <a href={`mailto:${mail}`}>{mail}</a>
+            </dd>
+          </div>
+        );
+      })
+    }
+  </dl>
+</Prose>
+
+<style>
+  .support-list {
+    margin: 0;
+    max-width: 52ch;
+  }
+  .support-list div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 16px;
+    padding-block: 12px;
+    border-top: 1px solid var(--grout);
+  }
+  .support-list div:last-child {
+    border-bottom: 1px solid var(--grout);
+  }
+  .support-list dt {
+    font-weight: 600;
+  }
+  .support-list dd {
+    margin: 0;
+  }
+  @media (max-width: 420px) {
+    .support-list div {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2px;
+    }
+  }
+</style>
