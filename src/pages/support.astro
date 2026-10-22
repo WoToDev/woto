@@ -5,6 +5,14 @@ import { products } from '../data/products';
 const helpFor: Record<string, string> = {
   notpaper: 'hello@notpaper.app',
 };
+
+/** Legal pages on woto.dev for products that don't have their own site. */
+const legalFor: Record<string, { href: string; label: string }[]> = {
+  'quant-practice': [
+    { href: '/privacy#quant-practice-pro', label: 'Privacy' },
+    { href: '/terms', label: 'Terms' },
+  ],
+};
 ---
 
 <Prose title="Support" description="Where to get help with WoTo products: powerlifter.app, NotPaper, Legate, Quant Practice Pro and clipspace.">
@@ -24,6 +32,16 @@ const helpFor: Record<string, string> = {
             <dd>
               <a href={`mailto:${mail}`}>{mail}</a>
             </dd>
+            {legalFor[p.id] && (
+              <dd class="legal">
+                {legalFor[p.id].map((l, i) => (
+                  <>
+                    {i > 0 && ' · '}
+                    <a href={l.href}>{l.label}</a>
+                  </>
+                ))}
+              </dd>
+            )}
           </div>
         );
       })
@@ -51,6 +69,12 @@ const helpFor: Record<string, string> = {
   }
   .support-list dd {
     margin: 0;
+  }
+  .support-list .legal {
+    grid-column: 1 / -1;
+    margin-top: -10px;
+    font-size: 0.94rem;
+    color: var(--ink-soft);
   }
   @media (max-width: 420px) {
     .support-list div {

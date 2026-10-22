@@ -153,6 +153,12 @@ svg {
   letter-spacing: 0;
 }
 
+.prose h4 {
+  margin: 1.2em 0 0.3em;
+  font-size: 1rem;
+  font-weight: 650;
+}
+
 .prose p,
 .prose ul {
   margin: 0 0 1em;
