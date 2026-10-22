@@ -1,0 +1,96 @@
+---
+import DelftCorner from './DelftCorner.astro';
+import type { Product } from '../data/products';
+
+interface Props {
+  glaze: string;
+  ornament: string;
+  icon?: Product['icon'];
+  mark?: Product['mark'] | { kind: 'w'; color: string; label: string };
+  /** Decorative tiles (the hero mosaic) hide their image from assistive tech. */
+  decorative?: boolean;
+  class?: string;
+  style?: string;
+  eager?: boolean;
+}
+const { glaze, ornament, icon, mark, decorative = false, class: cls, style, eager = false } = Astro.props;
+---
+
+<div class:list={['tile', cls]} style={`--glaze-c:${glaze};${style ?? ''}`}>
+  <DelftCorner color={ornament} corner="tl" />
+  <DelftCorner color={ornament} corner="tr" />
+  <DelftCorner color={ornament} corner="bl" />
+  <DelftCorner color={ornament} corner="br" />
+  {
+    icon && (
+      <img
+        class:list={['art', { feather: icon.feather }]}
+        src={icon.src}
+        alt={decorative ? '' : icon.alt}
+        width={icon.width}
+        height={icon.height}
+        style={`width:${icon.size}%`}
+        loading={eager ? 'eager' : 'lazy'}
+        decoding="async"
+      />
+    )
+  }
+  {
+    mark?.kind === 'film' && (
+      <svg
+        class="art"
+        style="width:54%"
+        viewBox="0 0 64 44"
+        role={decorative ? undefined : 'img'}
+        aria-hidden={decorative ? 'true' : undefined}
+        aria-label={decorative ? undefined : mark.label}
+      >
+        <g fill={mark.color}>
+          <path
+            fill-rule="evenodd"
+            d="M3 0h58a3 3 0 0 1 3 3v38a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3V3a3 3 0 0 1 3-3ZM5 4h4v4h-4ZM15 4h4v4h-4ZM25 4h4v4h-4ZM35 4h4v4h-4ZM45 4h4v4h-4ZM55 4h4v4h-4ZM5 36h4v4h-4ZM15 36h4v4h-4ZM25 36h4v4h-4ZM35 36h4v4h-4ZM45 36h4v4h-4ZM55 36h4v4h-4ZM5 12h16v20H5ZM24 12h16v20H24ZM43 12h16v20H43Z"
+          />
+        </g>
+      </svg>
+    )
+  }
+  {
+    mark?.kind === 'w' && (
+      <svg class="art" style={`width:52%;color:${mark.color}`} viewBox="0 0 32 32" aria-hidden="true">
+        <path
+          d="M7 10l3.6 13h1.8L16 13.4 19.6 23h1.8L25 10"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    )
+  }
+</div>
+
+<style>
+  .tile {
+    position: relative;
+    aspect-ratio: 1;
+    border-radius: 3px;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    background-color: var(--glaze-c);
+    /* One glaze sheen: a soft highlight where light catches the tile. */
+    background-image: radial-gradient(circle at 30% 24%, rgb(255 255 255 / 0.16), transparent 58%);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06);
+  }
+  /* Icons with their own dark ground fade into the glaze instead of showing an edge. */
+  .feather {
+    -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 48%, transparent 70%);
+    mask-image: radial-gradient(circle at 50% 50%, #000 48%, transparent 70%);
+  }
+  .art {
+    position: relative;
+    height: auto;
+    display: block;
+  }
+</style>

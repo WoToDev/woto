@@ -1,0 +1,36 @@
+---
+/**
+ * A Delft-tile corner ornament: a quarter ring around the corner with an
+ * "ossenkop" pair of curling horns. Drawn for the top-left corner and
+ * mirrored for the others, so four tiles meeting at a point form one motif.
+ */
+interface Props {
+  color: string;
+  corner?: 'tl' | 'tr' | 'bl' | 'br';
+}
+const { color, corner = 'tl' } = Astro.props;
+---
+
+<svg class:list={["corner", corner]} style={`color:${color}`} viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+  <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M0 13A13 13 0 0 0 13 0" />
+    <path d="M9.2 9.2 17 17" />
+    <path d="M17 17c5.5-1.2 9-6 7.4-9.8-1.2-2.7-4.6-2.6-5.2-.4-.4 1.5 1 2.6 2.2 1.9" />
+    <path d="M17 17c-1.2 5.5-6 9-9.8 7.4-2.7-1.2-2.6-4.6-.4-5.2 1.5-.4 2.6 1 1.9 2.2" />
+  </g>
+  <path d="M0 0h6.5A6.5 6.5 0 0 1 0 6.5Z" fill="currentColor" />
+  <circle cx="22.5" cy="22.5" r="1.9" fill="currentColor" />
+</svg>
+
+<style>
+  .corner {
+    position: absolute;
+    width: 30%;
+    height: 30%;
+    pointer-events: none;
+  }
+  .tl { top: 0; left: 0; }
+  .tr { top: 0; right: 0; transform: scaleX(-1); }
+  .bl { bottom: 0; left: 0; transform: scaleY(-1); }
+  .br { bottom: 0; right: 0; transform: scale(-1, -1); }
+</style>

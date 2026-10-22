@@ -1,0 +1,336 @@
+---
+import Base from '../layouts/Base.astro';
+import Tile from '../components/Tile.astro';
+import { products } from '../data/products';
+
+const title = 'WoTo — software studio';
+const description =
+  'WoTo makes small, focused software: powerlifter.app for powerlifting coaches, NotPaper for paperwork, Legate for private email on the Mac, and more.';
+---
+
+<Base title={title} description={description}>
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div class="hero-text">
+      <h1 id="hero-title">WoTo makes small, focused software that does one job well.</h1>
+      <p class="lede">
+        A software studio in the Netherlands, building tools for powerlifting coaches, paperwork, private email,
+        interview practice and shared video.
+      </p>
+      <p class="hero-links">
+        <a href="#products">See the products</a>
+        <a href="#contact">Get in touch</a>
+      </p>
+    </div>
+
+    <div class="mosaic" aria-hidden="true">
+      {
+        products.map((p, i) => (
+          <Tile
+            class="laid"
+            style={`--i:${i}`}
+            glaze={p.glaze}
+            ornament={p.ornament}
+            icon={p.icon}
+            mark={p.mark}
+            decorative
+            eager
+          />
+        ))
+      }
+      <Tile
+        class="laid"
+        style={`--i:${products.length}`}
+        glaze="var(--wordmark-tile)"
+        ornament="var(--wordmark-orn)"
+        mark={{ kind: 'w', color: 'var(--wordmark-ink)', label: '' }}
+        decorative
+      />
+    </div>
+  </section>
+
+  <section id="products" class="products wrap" aria-labelledby="products-title">
+    <h2 id="products-title" class="section-title">Products</h2>
+    <ul class="product-list" role="list">
+      {
+        products.map((p) => (
+          <li class="product" id={p.id}>
+            <Tile glaze={p.glaze} ornament={p.ornament} icon={p.icon} mark={p.mark} class="product-tile" />
+            <div class="product-body">
+              <div class="product-head">
+                <h3>{p.name}</h3>
+                <p class:list={['status', { live: p.status === 'Live' }]}>{p.status}</p>
+              </div>
+              <p class="tagline">{p.tagline}</p>
+              {p.description.map((d) => <p>{d}</p>)}
+              <dl class="facts">
+                <div>
+                  <dt>Platform</dt>
+                  <dd>{p.platform}</dd>
+                </div>
+                {p.price && (
+                  <div>
+                    <dt>Price</dt>
+                    <dd>{p.price}</dd>
+                  </div>
+                )}
+              </dl>
+              {p.url && (
+                <p class="visit">
+                  <a href={p.url}>{p.linkText}</a>
+                </p>
+              )}
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="how wrap" aria-labelledby="how-title">
+    <h2 id="how-title" class="section-title">How we work</h2>
+    <div class="how-grid">
+      <div>
+        <h3>Your data stays yours</h3>
+        <p>
+          Legate keeps your mail and files on your own Mac, with no backend and no account. NotPaper encrypts each
+          file with its own key and does not use your documents to train AI.
+        </p>
+      </div>
+      <div>
+        <h3>Simple pricing</h3>
+        <p>
+          powerlifter.app is free for up to three athletes, and every paid plan includes every feature. NotPaper is
+          free while it is in beta.
+        </p>
+      </div>
+      <div>
+        <h3>Small and direct</h3>
+        <p>When you email us, the people who build the software read it and reply.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact wrap" aria-labelledby="contact-title">
+    <h2 id="contact-title" class="section-title">Contact</h2>
+    <div class="contact-body">
+      <p class="contact-mail"><a href="mailto:info@woto.dev">info@woto.dev</a></p>
+      <p>WoTo VOF, The Netherlands. For help with a specific product, see <a href="/support">support</a>.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: clamp(32px, 6vw, 88px);
+    align-items: center;
+    padding-block: clamp(48px, 9vw, 120px);
+  }
+
+  .hero h1 {
+    font-size: clamp(2.6rem, 5.4vw, 4.6rem);
+    font-weight: 680;
+    font-stretch: 82%;
+    letter-spacing: -0.022em;
+    line-height: 1;
+    max-width: 15ch;
+  }
+
+  .lede {
+    margin-top: 28px;
+    font-size: 1.12em;
+    color: var(--ink-soft);
+    max-width: 44ch;
+  }
+
+  .hero-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 28px;
+    margin-top: 28px;
+    font-weight: 600;
+  }
+
+  .mosaic {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    padding: 2px;
+    background: var(--grout);
+    border-radius: 4px;
+  }
+
+  /* The one orchestrated moment: tiles are laid one after another. */
+  @media (prefers-reduced-motion: no-preference) {
+    .mosaic :global(.laid) {
+      animation: lay 520ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+      animation-delay: calc(180ms + var(--i) * 90ms);
+    }
+  }
+
+  @keyframes lay {
+    from {
+      opacity: 0;
+      transform: scale(1.06) rotate(-2.5deg) translateY(-6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .section-title {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    font-stretch: 84%;
+    letter-spacing: -0.02em;
+    padding-top: clamp(40px, 6vw, 72px);
+    border-top: 1px solid var(--grout);
+    margin-bottom: clamp(28px, 4vw, 48px);
+  }
+
+  .product-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: clamp(40px, 6vw, 72px);
+  }
+
+  .product {
+    display: grid;
+    grid-template-columns: clamp(180px, 22vw, 260px) minmax(0, 1fr);
+    gap: clamp(24px, 4vw, 56px);
+    align-items: start;
+    scroll-margin-top: 24px;
+  }
+
+  .product :global(.product-tile) {
+    outline: 2px solid var(--grout);
+    outline-offset: 0;
+  }
+
+  .product-body > * + * {
+    margin-top: 12px;
+  }
+
+  .product-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 16px;
+  }
+
+  .product h3 {
+    font-size: clamp(1.7rem, 3vw, 2.2rem);
+    font-stretch: 85%;
+  }
+
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+
+  .status::before {
+    content: '';
+    width: 9px;
+    height: 9px;
+    border-radius: 1px;
+    background: var(--ochre);
+  }
+
+  .status.live::before {
+    background: var(--glaze);
+  }
+
+  .tagline {
+    font-size: 1.2em;
+    font-weight: 600;
+    line-height: 1.3;
+    font-variation-settings: 'opsz' 32;
+  }
+
+  .facts {
+    margin: 18px 0 0;
+    display: grid;
+    gap: 4px;
+    font-size: 0.95rem;
+  }
+
+  .facts div {
+    display: grid;
+    grid-template-columns: 6.5em minmax(0, 1fr);
+    gap: 12px;
+    max-width: 66ch;
+  }
+
+  .facts dt {
+    color: var(--ink-soft);
+  }
+
+  .facts dd {
+    margin: 0;
+  }
+
+  .visit {
+    margin-top: 20px;
+    font-weight: 600;
+  }
+
+  .how,
+  .contact {
+    margin-top: clamp(48px, 8vw, 96px);
+  }
+
+  .how-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(24px, 4vw, 48px);
+  }
+
+  .how h3 {
+    font-size: 1.3rem;
+    font-stretch: 92%;
+    letter-spacing: -0.005em;
+    margin-bottom: 10px;
+  }
+
+  .contact-body > * + * {
+    margin-top: 12px;
+  }
+
+  .contact-mail {
+    font-size: clamp(1.8rem, 4.5vw, 3rem);
+    font-weight: 700;
+    font-stretch: 84%;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    font-variation-settings: 'opsz' 96;
+  }
+
+  @media (max-width: 860px) {
+    .hero {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .mosaic {
+      max-width: 520px;
+    }
+    .how-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 600px) {
+    .product {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .product :global(.product-tile) {
+      width: 148px;
+    }
+  }
+</style>
