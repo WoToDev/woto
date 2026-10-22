@@ -1,0 +1,173 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  noindex?: boolean;
+}
+const { title, description, noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/'), Astro.site);
+const ogImage = new URL('/og.png', Astro.site);
+const year = 2026;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="google-site-verification" content="orcPxI47GSa-cRvY11tUe6iGg2IO_RPvnA1q95iEM3M" />
+    <meta name="theme-color" content="#f4f6fa" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1a3a" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="WoTo" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&display=swap"
+    />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header wrap">
+      <a class="brand" href="/" aria-label="WoTo, home">
+        <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+          <rect width="32" height="32" rx="3" class="brand-tile"></rect>
+          <path
+            d="M7 10l3.6 13h1.8L16 13.4 19.6 23h1.8L25 10"
+            fill="none"
+            class="brand-w"
+            stroke-width="2.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"></path>
+        </svg>
+        <span>woto</span>
+      </a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="/#products">Products</a></li>
+          <li><a href="/support">Support</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <p>© {year} WoTo VOF, The Netherlands</p>
+        <nav aria-label="Legal and support">
+          <ul>
+            <li><a href="/privacy">Privacy</a></li>
+            <li><a href="/terms-and-conditions">Terms</a></li>
+            <li><a href="/support">Support</a></li>
+          </ul>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block: 20px;
+    border-bottom: 1px solid var(--grout);
+  }
+
+  /* The header rule spans the full width; the content stays in the column. */
+  .site-header {
+    max-width: none;
+    padding-inline: max(var(--gutter), calc((100% - var(--max)) / 2));
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 1.5rem;
+    font-weight: 750;
+    font-stretch: 80%;
+    letter-spacing: -0.03em;
+    font-variation-settings: 'opsz' 60;
+    line-height: 1;
+  }
+
+  .brand-tile {
+    fill: var(--wordmark-tile);
+  }
+
+  .brand-w {
+    stroke: var(--wordmark-ink);
+  }
+
+  nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-header nav a {
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .site-header nav a:hover {
+    color: var(--glaze);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+  }
+
+  .site-footer {
+    border-top: 1px solid var(--grout);
+    margin-top: clamp(48px, 8vw, 96px);
+    font-size: 0.94rem;
+    color: var(--ink-soft);
+  }
+
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px 24px;
+    padding-block: 28px 40px;
+  }
+
+  @media (max-width: 480px) {
+    .site-header nav ul {
+      gap: 4px 16px;
+    }
+    .brand {
+      font-size: 1.3rem;
+    }
+  }
+</style>
