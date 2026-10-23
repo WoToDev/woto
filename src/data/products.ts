@@ -12,6 +12,8 @@ export interface Product {
   /** Public site. Omit for products without one; they are not linked. */
   url?: string;
   linkText?: string;
+  /** Where the product's privacy policy and terms live. */
+  legal?: { privacy: string; terms: string };
   /** Tile glaze (the product's own colour) and the lighter or darker tint for the corner ornaments. */
   glaze: string;
   ornament: string;
@@ -33,6 +35,7 @@ export const products: Product[] = [
     price: 'Free for up to 3 athletes. Paid plans from €29/month, and every plan includes every feature.',
     url: 'https://powerlifter.app',
     linkText: 'Visit powerlifter.app',
+    legal: { privacy: 'https://powerlifter.app/privacy-policy', terms: 'https://powerlifter.app/terms-of-service' },
     glaze: '#1b1e2b',
     ornament: '#0ea5e9',
     icon: { src: '/products/ascend.webp', alt: 'Ascend logo', width: 384, height: 319, size: 50 },
@@ -50,6 +53,7 @@ export const products: Product[] = [
     price: 'Free while in beta.',
     url: 'https://notpaper.app',
     linkText: 'Visit notpaper.app',
+    legal: { privacy: 'https://notpaper.app/privacy', terms: 'https://notpaper.app/tos' },
     glaze: '#0076ec',
     ornament: '#8cc2fa',
     icon: { src: '/products/notpaper.svg', alt: 'NotPaper logo', width: 135, height: 175, size: 36 },
@@ -66,6 +70,7 @@ export const products: Product[] = [
     platform: 'macOS (Apple Silicon)',
     url: 'https://getlegate.app',
     linkText: 'Visit getlegate.app',
+    legal: { privacy: 'https://getlegate.app/privacy', terms: 'https://getlegate.app/terms' },
     glaze: '#2b3f8f',
     ornament: '#97a6e0',
     icon: { src: '/products/legate.webp', alt: 'Legate app icon', width: 384, height: 384, size: 46 },
@@ -79,6 +84,7 @@ export const products: Product[] = [
       'Practise quant interview questions with spaced repetition and mental math drills, and follow learning paths across the core topics.',
     ],
     platform: 'iOS and Android, coming soon',
+    legal: { privacy: '/privacy#quant-practice-pro', terms: '/terms' },
     glaze: '#080d1a',
     ornament: '#3d6a93',
     icon: { src: '/products/quant-practice.webp', alt: 'Quant Practice Pro app icon', width: 384, height: 384, size: 84, feather: true },
