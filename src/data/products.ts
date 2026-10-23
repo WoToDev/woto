@@ -52,7 +52,7 @@ export const products: Product[] = [
     linkText: 'Visit notpaper.app',
     glaze: '#0076ec',
     ornament: '#8cc2fa',
-    icon: { src: '/products/notpaper.webp', alt: 'NotPaper logo', width: 384, height: 233, size: 56 },
+    icon: { src: '/products/notpaper.svg', alt: 'NotPaper logo', width: 135, height: 175, size: 36 },
   },
   {
     id: 'legate',
